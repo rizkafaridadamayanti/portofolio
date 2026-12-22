@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 
-/** Angka menghitung naik saat pertama terlihat. Cocok di dalam maupun luar diorama. */
+/** Angka menghitung naik sekali saat terlihat. */
 export const CountUp: React.FC<{ value: string; className?: string }> = ({ value, className }) => {
   const ref = useRef<HTMLSpanElement>(null);
   const [disp, setDisp] = useState(value);
@@ -9,7 +9,10 @@ export const CountUp: React.FC<{ value: string; className?: string }> = ({ value
     const el = ref.current;
     if (!el) return;
     const m = value.match(/^([\d.]+)(.*)$/);
-    if (!m) { setDisp(value); return; }
+    if (!m) {
+      setDisp(value);
+      return;
+    }
     const target = parseFloat(m[1]);
     const suffix = m[2];
     const decimals = (m[1].split('.')[1] || '').length;
@@ -29,11 +32,13 @@ export const CountUp: React.FC<{ value: string; className?: string }> = ({ value
       requestAnimationFrame(step);
     };
 
+    if (typeof IntersectionObserver === 'undefined' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      run();
+      return;
+    }
     const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && run()), { threshold: 0.4 });
     io.observe(el);
-    // di diorama, IntersectionObserver mungkin tak terpicu (transform 3D) → fallback timer
-    const t = window.setTimeout(run, 900);
-    return () => { io.disconnect(); window.clearTimeout(t); };
+    return () => io.disconnect();
   }, [value]);
 
   return <span ref={ref} className={className}>{disp}</span>;

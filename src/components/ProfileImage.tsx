@@ -10,11 +10,11 @@ interface ProfileImageProps {
 /**
  * Menampilkan foto pribadi Rizka dari public/assets/rizka.webp.
  * Bila file belum tersedia (404 / gagal load), otomatis menampilkan
- * avatar inisial "RFD" bernuansa biru sebagai cadangan.
+ * avatar inisial "RFD" pada blok biru gelap.
  */
 export const ProfileImage: React.FC<ProfileImageProps> = ({
   className = '',
-  rounded = 'rounded-3xl',
+  rounded = '',
   alt = `Foto ${PERSONAL_INFO.name}`,
 }) => {
   const [failed, setFailed] = useState(false);
@@ -23,15 +23,19 @@ export const ProfileImage: React.FC<ProfileImageProps> = ({
     return (
       <div
         className={`relative flex items-center justify-center overflow-hidden ${rounded} ${className}`}
-        style={{
-          background:
-            'linear-gradient(150deg, var(--accent-soft) 0%, var(--accent) 55%, var(--accent-strong) 100%)',
-        }}
+        style={{ background: 'linear-gradient(135deg, #1f6feb 0%, #0d419d 70%, #0a2d6e 100%)' }}
       >
-        <span className="font-heading font-extrabold text-white/95 tracking-tight text-[clamp(1.75rem,7vw,3.5rem)]">
+        <div
+          className="absolute inset-0"
+          style={{
+            backgroundImage:
+              'radial-gradient(circle, rgba(255,255,255,.16) 1px, transparent 1px)',
+            backgroundSize: '16px 16px',
+          }}
+        />
+        <span className="relative font-heading font-bold text-white tracking-[-0.04em] text-[clamp(2rem,7vw,4rem)]">
           {PERSONAL_INFO.initials}
         </span>
-        <div className="absolute -bottom-6 -right-6 w-24 h-24 rounded-full bg-white/15 blur-md" />
       </div>
     );
   }

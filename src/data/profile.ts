@@ -1,9 +1,16 @@
 /*
-  Foto pribadi Rizka.
-  Letakkan file foto di: public/assets/rizka.webp  (atau format lain — sesuaikan path di bawah)
+  Foto pribadi Rizka (dipakai di hero).
+  Letakkan file foto di: public/assets/rizka.png (atau sesuaikan path di bawah).
   Jika file belum ada, komponen otomatis menampilkan avatar inisial "RFD".
 */
-export const PROFILE_PHOTO = '/assets/rizka.webp';
+export const PROFILE_PHOTO = '/assets/rizka.png';
+
+/*
+  File CV — Google Drive.
+  Bisa juga diganti ke file lokal setelah diletakkan di public/assets/cv-rizka.pdf:
+  export const CV_URL = '/assets/cv-rizka.pdf';
+*/
+export const CV_URL = 'https://drive.google.com/uc?export=download&id=1OG7MDH8ITQeaGOFw8oQJgiSxnH3tar8O';
 
 /*
   Form kontak — pakai Web3Forms (gratis, TANPA aktivasi klik email).
@@ -28,10 +35,10 @@ export const PERSONAL_INFO = {
   status: 'Terbuka untuk Magang / Kerja',
   currentJob: 'Full Stack Developer Intern',
   currentCompany: 'PT Kedata Indonesia Digital',
-  currentSince: 'Juni 2026',
+  currentSince: 'Agu 2026',
   responseTime: '< 24 jam',
   greeting: 'Halo, saya Rizka',
-  bio: 'Mahasiswa D3 Manajemen Informatika Politeknik Negeri Malang yang senang membangun perangkat lunak yang rapi dan enak dipakai. Saya memadukan backend yang tertata, antarmuka yang interaktif, serta rasa penasaran pada AI dan IoT untuk membuat solusi digital yang benar-benar berguna.',
+  bio: 'Mahasiswa D3 Manajemen Informatika Politeknik Negeri Malang yang tertarik membangun perangkat lunak yang rapi, enak dipakai, dan benar-benar berguna. Saat ini sedang mengembangkan kemampuan sebagai full-stack developer dengan memadukan backend yang tertata, antarmuka yang interaktif, serta eksplorasi di bidang AI dan IoT.',
   email: 'rizkafaridadamayantii@gmail.com',
   github: 'https://github.com/rizkafaridadamayanti',
   githubHandle: 'rizkafaridadamayanti',
@@ -62,25 +69,51 @@ export const PERSONAL_INFO = {
 /* Pengalaman & aktivitas */
 export const EXPERIENCE = [
   {
-    role: 'Full Stack Developer Intern',
+    role: 'Full-Stack Developer Intern',
     org: 'PT Kedata Indonesia Digital',
-    period: 'Juni 2026 — sekarang',
+    location: 'Sleman, DI Yogyakarta · On-site',
+    period: 'Agu 2026 — sekarang',
     now: true,
     points: [
-      'Mengembangkan & memelihara fitur aplikasi web bersama tim produk',
-      'Menulis kode terstruktur dengan alur review & versi Git',
-      'Kolaborasi lintas peran: analis, desainer, dan QA',
+      'Berkontribusi di Engineering Team untuk beberapa produk digital: frontend, backend, UI/UX prototyping, dan integrasi aplikasi.',
+      'Teman Belajar (AI Learning Platform): prototipe UI/UX fitur pembelajaran, frontend + backend API, integrasi layanan, testing, debugging, dan refactoring.',
+      'SafeChat (Personal Data Protection): browser extension & web dashboard, autentikasi, user settings, custom data masking, testing, dan integrasi.',
+      'Kedataform (AI Form Generator): prototipe UI/UX via AI Studio, form editor & user flow, pengembangan frontend, refinement komponen UI.',
+      'Voice to Text: pengembangan prototipe awal serta integrasi frontend dan backend.',
     ],
   },
   {
-    role: 'D3 Manajemen Informatika',
-    org: 'Politeknik Negeri Malang',
-    period: '2024 — sekarang',
+    role: 'Full-Stack Developer Intern (PKL)',
+    org: 'PT Kedata Indonesia Digital',
+    location: 'Sleman, DI Yogyakarta · On-site',
+    period: 'Jun 2026 — Agu 2026',
     now: false,
     points: [
-      'Kurikulum vokasi intensif: basis data, pemrograman web, jaringan, IoT',
-      'Membangun aplikasi full-stack (WanaCafe, FinStart, ProduktifKu, dll)',
-      'IPK terjaga di 3.88',
+      'FinStart (Financial Management System): frontend & backend, API transaksi keuangan, akuntansi, payroll, pajak, CRM, dan reporting.',
+      'Database migration, konfigurasi aplikasi, environment Docker, debugging, testing, dan code refactoring.',
+      'WhatsApp Bot POC ASA: peningkatan UI & fitur, CRUD, manajemen grup, filter & pencarian, functional testing, dan dokumentasi bug.',
+      'Tinogona (Booking Platform): integrasi frontend dan implementasi komponen antarmuka.',
+    ],
+  },
+  {
+    role: 'Research Assistant',
+    org: 'Politeknik Negeri Malang · Pekerja Lepas',
+    location: 'Kota Kediri, Jawa Timur',
+    period: 'Sep 2026 — Okt 2026',
+    now: false,
+    points: [
+      'Anggota tim peneliti pada proyek "Clustering Optimization Using Deep Learning for Enumerator Survey Point Sampling in Early Detection of Food Price Fluctuations".',
+      'Berpartisipasi dalam aktivitas riset untuk mengoptimalkan metode clustering penentuan titik sampling enumerator guna mendukung deteksi dini fluktuasi harga pangan.',
+    ],
+  },
+  {
+    role: 'Research Surveyor',
+    org: 'Politeknik Negeri Malang · Pekerja Lepas',
+    location: 'Kota Kediri, Jawa Timur',
+    period: 'Agt 2025 — Sep 2025',
+    now: false,
+    points: [
+      'Melakukan survei strategis harga komoditas pangan di pasar tradisional Kota Kediri untuk proyek "Clustering Optimization Using Deep Learning for Enumerator Survey Point Sampling in Early Detection of Food Price Fluctuations".',
     ],
   },
 ];
