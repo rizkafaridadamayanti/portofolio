@@ -4723,12 +4723,13 @@ img { max-width: 100%; }
   max-width: none;
 }
 .contact-intro {
-  max-width: 62ch;
+  width: 100%;
+  max-width: none;
   margin-bottom: 1.4rem;
 }
 .contact-intro .chapter-intro {
   margin-bottom: 0;
-  max-width: 58ch;
+  max-width: none;
 }
 .contact-single .contact-form-card {
   width: 100%;

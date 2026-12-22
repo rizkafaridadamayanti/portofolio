@@ -93,6 +93,8 @@ export const Contact: React.FC = () => {
           <p className="chapter-intro">
             Punya proyek, tawaran magang, atau sekadar ingin bertukar pikiran soal web,
             AI, dan IoT? Ceritakan singkat lewat form di bawah — saya balas kurang dari 24 jam.
+            Kalau lebih nyaman, kamu juga bisa menghubungi saya lewat email atau sosial media
+            yang ada di bagian atas dan bawah halaman ini.
           </p>
         </div>
 
