@@ -4719,9 +4719,11 @@ img { max-width: 100%; }
 
 /* Contact: satu kolom — pembuka lalu form kirim email */
 .contact-single {
-  max-width: 680px;
+  width: 100%;
+  max-width: none;
 }
 .contact-intro {
+  max-width: 62ch;
   margin-bottom: 1.4rem;
 }
 .contact-intro .chapter-intro {
@@ -4729,8 +4731,9 @@ img { max-width: 100%; }
   max-width: 58ch;
 }
 .contact-single .contact-form-card {
-  max-width: 680px;
-  padding: 1.4rem;
+  width: 100%;
+  max-width: none;
+  padding: 1.5rem;
 }
 @media (max-width: 767px) {
   .contact-intro { margin-bottom: 1rem; }
