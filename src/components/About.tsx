@@ -116,10 +116,6 @@ export const About: React.FC = () => {
                 <span>Lokasi</span>
                 <strong>{PERSONAL_INFO.campusLocation}</strong>
               </div>
-              <div className="info-row">
-                <span>Respons</span>
-                <strong>{PERSONAL_INFO.responseTime}</strong>
-              </div>
             </div>
           </div>
         </div>
