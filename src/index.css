@@ -4472,3 +4472,247 @@
 }
 .all-page-num:hover { border-color: var(--sage); color: var(--sage-strong); }
 .all-page-num.on { background: #0a0a0a; border-color: #0a0a0a; color: #fff; }
+
+/* ============================================================
+   RESPONSIVE POLISH — kolom kanan tetap berdampingan lebih lama
+   ============================================================ */
+img { max-width: 100%; }
+
+@media (min-width: 768px) {
+  /* About: bio kiri + kartu profil kanan mulai tablet */
+  .about-layout {
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr);
+    gap: 1.5rem;
+    align-items: start;
+  }
+
+  /* Projects: header deskripsi + bento lebar-sempit mulai tablet */
+  .showcase-head {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, .65fr);
+    align-items: end;
+    gap: 1.25rem;
+  }
+  .showcase-desc { margin-left: auto; }
+  .showcase-grid-bento {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+  .showcase-grid-bento .span-7 { grid-column: span 7; }
+  .showcase-grid-bento .span-5 { grid-column: span 5; }
+  .showcase-grid-bento .span-6 { grid-column: span 6; }
+
+  /* Contact: info kiri + form kanan mulai tablet */
+  .contact-grid {
+    grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+    gap: 1rem;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .about-side .info-card { padding: 1rem; }
+  .about-layout .info-row {
+    grid-template-columns: 5.5rem minmax(0, 1fr);
+    gap: .5rem;
+    font-size: .76rem;
+  }
+  .showcase-head { gap: 1rem; }
+  .showcase-desc { max-width: 240px; }
+  .contact-card { padding: 1.15rem; }
+  .contact-form-card form > .grid { grid-template-columns: 1fr; }
+  .contact-email { font-size: .84rem; }
+}
+
+@media (min-width: 1100px) {
+  .about-layout { gap: 2.5rem; }
+  .contact-grid { gap: 1.5rem; }
+}
+
+@media (max-width: 767px) {
+  .showcase-desc { margin-left: 0; }
+  .cine-actions { gap: .5rem; }
+  .cine-btn { padding: .62rem .82rem; font-size: .72rem; }
+  .compact-body { padding: .95rem 1rem 1.05rem; }
+}
+
+@media (max-width: 380px) {
+  :root {
+    --rail-w: 36px;
+    --rail-gap: .7rem;
+    --gutter-x: 1rem;
+  }
+  .cine-index { font-size: 1.75rem; }
+  .cine-title { font-size: 3.7rem; }
+  .cine-btn { padding: .58rem .72rem; font-size: .68rem; }
+  .chapter-title { font-size: 1.85rem; }
+  .section-index { font-size: 1.45rem; }
+  .showcase-all-btn { padding: .7rem .85rem; font-size: .55rem; gap: .4rem; }
+  .compact-title { font-size: 1.02rem; }
+  .all-page-btn { padding: .5rem .65rem; font-size: .68rem; }
+  .all-filter { padding: .35rem .62rem; font-size: .68rem; }
+  .all-page-num { width: 30px; height: 30px; }
+}
+
+/* ============================================================
+   MOBILE — tetap dua kolom / berdampingan dengan skala padat
+   ============================================================ */
+@media (max-width: 767px) {
+  /* Hero action buttons tetap sejajar */
+  .cine-actions { flex-wrap: nowrap; }
+
+  /* Projects header: judul kiri, deskripsi kanan */
+  .showcase-head {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr);
+    gap: .65rem;
+    align-items: end;
+  }
+  .showcase-title {
+    font-size: clamp(1.5rem, 8vw, 2.5rem);
+    line-height: .95;
+    letter-spacing: -.05em;
+  }
+  .showcase-desc {
+    margin-left: 0;
+    max-width: none;
+    font-size: .66rem;
+    line-height: 1.5;
+  }
+
+  /* Home bento: tetap lebar-sempit, lalu sempit-lebar */
+  .showcase-grid-bento {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .showcase-grid-bento .span-7 { grid-column: span 7; }
+  .showcase-grid-bento .span-5 { grid-column: span 5; }
+  .showcase-grid-bento .span-6 { grid-column: span 6; }
+  .compact-body { padding: .6rem .62rem .7rem; gap: .32rem; }
+  .compact-title { font-size: .9rem; }
+  .compact-problem { font-size: .66rem; line-height: 1.45; -webkit-line-clamp: 3; }
+  .compact-tech { gap: .25rem; }
+  .compact-tech .chip { font-size: .44rem; padding: .12rem .32rem; }
+  .compact-more { font-size: .46rem; padding: .12rem .28rem; }
+  .compact-btn { font-size: .48rem; letter-spacing: .05em; gap: .22rem; padding-bottom: .1rem; }
+  .compact-btn svg { width: 11px; height: 11px; }
+  .compact-media .preview-screen { padding: .35rem; }
+
+  /* About: bio kiri, kartu profil kanan */
+  .about-layout {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+    gap: .75rem;
+    align-items: start;
+  }
+  .about-intro .label { font-size: .46rem; margin-bottom: .35rem; }
+  .about-greeting { font-size: 1.02rem; margin-bottom: .45rem; }
+  .about-bio { font-size: .68rem; line-height: 1.55; }
+  .about-capabilities { margin-top: .7rem; }
+  .about-capabilities li {
+    font-size: .64rem;
+    padding: .38rem 0;
+    gap: .4rem;
+  }
+  .about-capabilities li span { font-size: .44rem; }
+  .about-intro .btn-blue {
+    margin-top: 1rem;
+    padding: .55rem .65rem;
+    font-size: .6rem;
+  }
+  .about-side .info-card { padding: .6rem; }
+  .about-layout .info-row {
+    grid-template-columns: 1fr;
+    gap: .05rem;
+    padding-block: .32rem;
+  }
+  .about-layout .info-row span { font-size: .42rem; padding-top: 0; }
+  .about-layout .info-row strong { font-size: .62rem; line-height: 1.35; }
+
+  /* Cara saya bekerja: 2x2 di mobile */
+  .how-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .6rem;
+  }
+  .how-card { padding: .72rem .68rem; gap: .32rem; border-radius: 10px; }
+  .how-icon { width: 26px; height: 26px; }
+  .how-num { font-size: .5rem; }
+  .how-title { font-size: .84rem; margin-top: .12rem; }
+  .how-desc { font-size: .65rem; line-height: 1.45; }
+
+  /* Contact: info kiri, form kanan */
+  .contact-grid {
+    grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+    gap: .6rem;
+  }
+  .contact-info-col .chapter-intro {
+    font-size: .68rem;
+    line-height: 1.5;
+    margin-bottom: .7rem;
+  }
+  .contact-card { padding: .65rem; }
+  .contact-info-col .label,
+  .contact-form-card .label { font-size: .44rem; margin-bottom: .3rem; }
+  .contact-email { font-size: .62rem; }
+  .copy-btn { width: 24px; height: 24px; }
+  .contact-socials { gap: .3rem; }
+  .contact-social { padding: .22rem .34rem; font-size: .44rem; gap: .15rem; }
+  .contact-location { font-size: .62rem; }
+  .contact-form-card form { display: flex; flex-direction: column; gap: .55rem; }
+  .contact-form-card form > .grid { grid-template-columns: 1fr; gap: .55rem; }
+  .contact-form-card .field { padding: .5rem .55rem; font-size: .66rem; }
+  .contact-form-card textarea { min-height: 84px; }
+  .contact-form-card .btn-blue {
+    width: 100%;
+    padding: .55rem .65rem;
+    font-size: .6rem;
+  }
+
+  /* Sertifikasi: 2 kolom berdampingan */
+  .cert-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .55rem;
+  }
+  .cert-card { padding: .4rem; }
+  .cert-preview { border-radius: 6px; }
+  .cert-body { padding: .5rem .15rem .1rem; }
+  .cert-row { flex-direction: column; gap: .25rem; align-items: flex-start; }
+  .cert-title { font-size: .68rem; line-height: 1.15; }
+  .cert-issuer { font-size: .42rem; }
+  .cert-stamp { font-size: .36rem; padding: .12rem .3rem; }
+  .cert-meta { font-size: .38rem; gap: .35rem; flex-wrap: wrap; margin-top: .45rem; padding-top: .4rem; }
+
+  /* Footer: email kiri, ikon sosial kanan (2x2) */
+  .footer-top {
+    flex-wrap: nowrap;
+    align-items: flex-start;
+    gap: .75rem;
+  }
+  .footer-kicker { font-size: .48rem; }
+  .footer-email { font-size: .68rem; line-height: 1.4; }
+  .footer-socials {
+    display: grid;
+    grid-template-columns: repeat(2, 26px);
+    gap: .32rem;
+    flex-shrink: 0;
+  }
+  .footer-icon { width: 26px; height: 26px; border-radius: 6px; }
+  .footer-icon svg { width: 13px; height: 13px; }
+}
+
+@media (max-width: 380px) {
+  .compact-body { padding: .48rem .45rem .55rem; gap: .24rem; }
+  .compact-title { font-size: .78rem; }
+  .compact-problem { font-size: .58rem; }
+  .compact-tech .chip { font-size: .4rem; padding: .1rem .25rem; }
+  .compact-btn { font-size: .42rem; }
+  .showcase-title { font-size: 1.35rem; }
+  .showcase-desc { font-size: .58rem; }
+  .how-card { padding: .58rem .5rem; }
+  .how-title { font-size: .76rem; }
+  .how-desc { font-size: .58rem; }
+  .about-bio { font-size: .62rem; }
+  .about-greeting { font-size: .92rem; }
+  .about-layout .info-row strong { font-size: .56rem; }
+  .about-side .info-card { padding: .5rem; }
+  .contact-card { padding: .5rem; }
+  .contact-email { font-size: .55rem; }
+  .contact-form-card .field { font-size: .6rem; padding: .42rem .45rem; }
+  .contact-social { font-size: .4rem; }
+  .cert-title { font-size: .6rem; }
+}
